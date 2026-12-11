@@ -3,6 +3,7 @@ console.log("script loaded")
 const cardElements = document.querySelectorAll('.cards');
 const favouriteElement = document.querySelectorAll('.favourite-icon')
 const filterButtons = document.querySelectorAll('.filter-btn')
+const filterFavoritesCard = document.querySelector('.filter-btn[data-filter="Favorites"]')
 
 
 function filterCards(){
@@ -32,6 +33,19 @@ function favoriteCard(){
     }
 }
 
+function filterFavorites(){
+    filterFavoritesCard.addEventListener('click',function(){
+        for(let i = 0; i < cardElements.length; i++){
+            let fav = cardElements[i].querySelector(".favourite-icon")
+            if(fav.classList.contains("fa-solid")){
+                cardElements[i].style.display = "block"
+            }else{
+                cardElements[i].style.display = "none"
+            }
+        }
+    });
+}
+
 function attachHoverEffectToCards(){
     for(let i = 0; i < cardElements.length; i++){
         cardElements[i].addEventListener("mouseenter",function(){
@@ -47,4 +61,5 @@ if(cardElements.length > 0){
     attachHoverEffectToCards();
     favoriteCard();
     filterCards();
+    filterFavorites();
 }
