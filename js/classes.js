@@ -4,23 +4,47 @@ const cardElements = document.querySelectorAll('.cards');
 const favouriteElement = document.querySelectorAll('.favourite-icon')
 const filterButtons = document.querySelectorAll('.filter-btn')
 const filterFavoritesCard = document.querySelector('.filter-btn[data-filter="Favorites"]')
+const removeHeartFromCard = document.querySelector('.filter-btn[data-filter="Clear-Favorites"]')
+const showAllCards = document.querySelector('.filter-btn[data-filter="Show-All"]')
 
-
-function filterCards(){
-    for(let i = 0; i < filterButtons.length; i++){
-        filterButtons[i].addEventListener('click',function(){
-        let btn = filterButtons[i].getAttribute("data-filter")
-
+function showAllCard(){
+    showAllCards.addEventListener("click",function(){
         for(let i = 0; i < cardElements.length; i++){
-        let cata = cardElements[i].getAttribute("data-category")
-            if(cata === btn || btn === null){
-                cardElements[i].style.display = "block"
-            }else{
-                cardElements[i].style.display = "none"
+            cardElements[i].style.display = "block"
+        }
+    });
+}
+
+function clearFavorites(){
+    removeHeartFromCard.addEventListener("click",function(){
+        for(let i = 0; i < cardElements.length; i++){
+            let card = cardElements[i].querySelector(".favourite-icon")
+            if(card.classList.contains("fa-solid")){
+                card.classList.remove("fa-solid")
+                card.classList.add("fa-regular")
             }
         }
     });
-    
+}
+
+function filterCards(){
+    for(let i = 0; i < filterButtons.length; i++){
+        let btn = filterButtons[i].getAttribute("data-filter");
+
+        if((btn === "Strength" || btn === "Cardio" || btn === "HIIT" || btn === "Flexibility" || btn === "Dance")){
+            filterButtons[i].addEventListener('click',function(){
+
+                for(let i = 0; i < cardElements.length; i++){
+                    let cata = cardElements[i].getAttribute("data-category");
+
+                    if(cata === btn || btn === null){
+                        cardElements[i].style.display = "block";
+                    }else{
+                        cardElements[i].style.display = "none";
+                    }
+                }
+            });
+        }
     }
 }
 
@@ -62,4 +86,6 @@ if(cardElements.length > 0){
     favoriteCard();
     filterCards();
     filterFavorites();
+    clearFavorites();
+    showAllCard();
 }
